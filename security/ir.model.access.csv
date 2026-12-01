@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_delivery_serial_user,delivery.serial user,model_delivery_serial,base.group_user,1,0,0,0
+access_delivery_serial_stock_user,delivery.serial stock user,model_delivery_serial,stock.group_stock_user,1,1,1,1
+access_product_serial_kit_component_user,product.serial.kit.component user,model_product_serial_kit_component,base.group_user,1,0,0,0
+access_product_serial_kit_component_stock,product.serial.kit.component stock,model_product_serial_kit_component,stock.group_stock_user,1,1,1,1

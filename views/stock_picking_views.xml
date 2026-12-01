@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_delivery_serial" model="ir.ui.view">
+        <field name="name">stock.picking.form.delivery.serial</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- stĺpec a tlačidlo v riadkoch dodacieho listu -->
+            <xpath expr="//field[@name='move_ids']/list/button[@name='action_show_details']" position="before">
+                <field name="needs_delivery_serial" column_invisible="True"/>
+                <field name="delivery_serial_info" string="SN" optional="show"
+                       column_invisible="not parent.has_delivery_serial_moves"/>
+                <button name="action_open_delivery_serials" type="object" icon="fa-barcode"
+                        string="Zadať SN" title="Zadať sériové čísla"
+                        invisible="not needs_delivery_serial"/>
+            </xpath>
+
+            <!-- prehľad SN na dodacom liste -->
+            <xpath expr="//page[@name='operations']/field[@name='id']" position="after">
+                <field name="has_delivery_serial_moves" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='operations']" position="after">
+                <page string="Sériové čísla" name="delivery_serials" invisible="not has_delivery_serial_moves">
+                    <field name="delivery_serial_ids">
+                        <list>
+                            <field name="product_id"/>
+                            <field name="kit_index" optional="hide"/>
+                            <field name="component_code" optional="show"/>
+                            <field name="name"/>
+                            <field name="direction"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

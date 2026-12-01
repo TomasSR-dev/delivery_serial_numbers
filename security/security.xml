@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Chránený režim: úprava SN po potvrdení dodacieho listu.
+         Zapína sa v Nastavenia → Používatelia → používateľ → Prístupové práva
+         → „Sériové čísla – úprava po potvrdení“ = Povolené. -->
+    <record id="res_groups_privilege_delivery_serial" model="res.groups.privilege">
+        <field name="name">Sériové čísla – úprava po potvrdení</field>
+        <field name="description">Umožní meniť sériové čísla na už potvrdenom dodacom liste. Každá zmena sa zapíše do histórie dodacieho listu.</field>
+        <field name="placeholder">Nie</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="group_delivery_serial_edit_done" model="res.groups">
+        <field name="name">Povolené</field>
+        <field name="privilege_id" ref="res_groups_privilege_delivery_serial"/>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+</odoo>

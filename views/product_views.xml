@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- karta Sklad (Inventory): samostatná sekcia Sériové čísla -->
+    <record id="product_template_form_delivery_serial" model="ir.ui.view">
+        <field name="name">product.template.form.delivery.serial</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='inventory']/group[@name='inventory']" position="before">
+                <group name="delivery_serial" string="Sériové čísla">
+                    <group>
+                        <field name="serial_on_delivery"/>
+                        <field name="serial_kit" invisible="not serial_on_delivery"/>
+                        <field name="serial_format" placeholder="napr. xxxxx/xx alebo xxx.x"
+                               invisible="not serial_on_delivery or serial_kit"/>
+                    </group>
+                    <group invisible="not serial_on_delivery">
+                        <div class="text-muted" colspan="2" invisible="serial_kit">
+                            Tvar: <b>x</b> = písmeno/číslica, <b>9</b> = číslica, <b>A</b> = písmeno,
+                            ostatné znaky (/ . - …) sa musia zhodovať.
+                            Ak chýbajú (napr. 1234567), doplnia sa automaticky.
+                            Prázdne = ľubovoľné SN.
+                        </div>
+                        <div class="text-muted" colspan="2" invisible="not serial_kit">
+                            <b>Sada SN:</b> jeden kus obsahuje viac komponentov s vlastnými SN.
+                            Pri dodaní sa zadáva <b>číslo produktu : SN</b> (napr. 1236865-01 : ABC123).
+                            Číslo sady sa nezadáva – keď sa číslo produktu zopakuje, začne sa ďalšia sada.
+                            Zoznam komponentov je voliteľný – ak ho vyplníš, zadať sa dajú len tieto čísla
+                            a kontroluje sa úplnosť každej sady.
+                        </div>
+                    </group>
+                </group>
+                <group name="delivery_serial_kit" string="Komponenty sady"
+                       invisible="not serial_on_delivery or not serial_kit">
+                    <field name="serial_kit_component_ids" nolabel="1" colspan="2">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- spoločný blok: tabuľka Produkt | Sériové čísla -->
+    <template id="delivery_serials_block">
+        <div t-if="serial_groups" class="mt-3 mb-3" name="delivery_serials">
+            <strong>Sériové čísla</strong>
+            <table class="table table-sm table-borderless">
+                <thead>
+                    <tr>
+                        <th class="text-start">Produkt</th>
+                        <th class="text-start">Sériové čísla</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="serial_groups" t-as="grp">
+                        <td><t t-out="grp[0]"/></td>
+                        <td><t t-out="', '.join(grp[1])"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- dodací list -->
+    <template id="report_delivery_document_serials" inherit_id="stock.report_delivery_document">
+        <xpath expr="//table[@name='stock_move_line_table']" position="after">
+            <t t-call="delivery_serial_numbers.delivery_serials_block">
+                <t t-set="serial_groups" t-value="o._get_delivery_serials_for_report()"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- faktúra / dobropis -->
+    <template id="report_invoice_document_serials" inherit_id="account.report_invoice_document">
+        <xpath expr="//table[@name='invoice_line_table']" position="after">
+            <t t-call="delivery_serial_numbers.delivery_serials_block">
+                <t t-set="serial_groups" t-value="o._get_delivery_serials_for_report()"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
